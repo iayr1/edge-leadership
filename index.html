@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Evaluation 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', Arial, sans-serif; }
+body { background-color: #f0ebf8; color: #202124; padding: 16px 12px 60px; }
+.form-container { max-width: 770px; margin: 0 auto; }
+.header-card { background-color: #ffffff; border-radius: 8px; border-top: 10px solid #673ab7; border-left: 1px solid #dadce0; border-right: 1px solid #dadce0; border-bottom: 1px solid #dadce0; padding: 24px 28px; margin-bottom: 14px; }
+.header-title { font-size: 30px; font-weight: 400; line-height: 1.25; color: #202124; margin-bottom: 10px; }
+.header-desc { font-size: 14px; color: #3c4043; line-height: 1.6; margin-bottom: 16px; }
+.divider { height: 1px; background-color: #dadce0; margin: 16px 0; }
+.anonymity-alert { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5f6368; }
+.anonymity-alert svg { width: 18px; height: 18px; fill: #5f6368; flex-shrink: 0; }
+.required-notice { color: #d93025; font-size: 13px; margin-top: 10px; }
+.q-card { background-color: #ffffff; border: 1px solid #dadce0; border-radius: 8px; padding: 24px 28px; margin-bottom: 14px; transition: box-shadow 0.2s, border-left 0.2s; }
+.q-card.active { border-left: 5px solid #4285f4; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); }
+.q-title { font-size: 16px; font-weight: 500; color: #202124; margin-bottom: 4px; line-height: 1.4; }
+.q-title .req-star { color: #d93025; margin-left: 2px; }
+.q-desc { font-size: 12px; color: #70757a; margin-bottom: 20px; }
+.scale-container { overflow-x: auto; padding-bottom: 12px; }
+.scale-table { display: flex; align-items: flex-end; justify-content: space-between; min-width: 580px; padding: 0 10px; }
+.scale-label-side { font-size: 13px; color: #5f6368; font-weight: 500; text-align: center; line-height: 1.3; width: 60px; padding-bottom: 6px; }
+.scale-column { display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer; padding: 6px 4px; border-radius: 4px; user-select: none; }
+.scale-column:hover .radio-circle { border-color: #673ab7; }
+.scale-number { font-size: 14px; color: #3c4043; font-weight: 500; }
+.radio-circle { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #70757a; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease; background: #fff; }
+.scale-column.selected .radio-circle { border-color: #673ab7; }
+.scale-column.selected .radio-circle::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #673ab7; }
+.scale-column.selected .scale-number { color: #673ab7; font-weight: 700; }
+.reason-box { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #dadce0; display: none; }
+.reason-prompt { font-size: 14px; font-weight: 500; color: #202124; margin-bottom: 8px; }
+.gform-underline-input { width: 100%; border: none; border-bottom: 1px solid #70757a; outline: none; padding: 8px 0; font-size: 16px; color: #202124; background: transparent; transition: border-bottom 0.2s; }
+.gform-underline-input:focus { border-bottom: 2px solid #673ab7; }
+.mc-group { display: flex; flex-direction: column; gap: 12px; }
+.mc-item { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; padding: 4px 0; }
+.mc-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #70757a; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease; background: #fff; }
+.mc-item.selected .mc-radio { border-color: #673ab7; }
+.mc-item.selected .mc-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #673ab7; }
+.mc-label { font-size: 14px; color: #202124; }
+.btn-submit { background-color: #673ab7; color: #ffffff; border: none; border-radius: 4px; padding: 10px 24px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; margin-top: 8px; }
+.btn-submit:hover { background-color: #5e35b1; box-shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15); }
+.btn-submit:disabled { background-color: #dadce0; color: #80868b; cursor: not-allowed; }
+.form-msg { display: none; margin-top: 12px; font-size: 14px; color: #d93025; }
+.footer-note { font-size: 12px; color: #70757a; text-align: center; margin-top: 36px; line-height: 1.5; }
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); display: none; align-items: center; justify-content: center; z-index: 9999; }
+.modal-box { background: #fff; border-radius: 8px; padding: 32px 36px; max-width: 480px; width: 90%; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+<div class="form-container">
+  <div class="header-card">
+    <h1 class="header-title" id="formHeaderTitle">Leadership Evaluation 2026</h1>
+    <p class="header-desc">
+      Welcome to the 360° Leadership Evaluation. Your authentic and direct feedback is essential for continuous leadership growth.
+      Please score each question on a scale of 0 to 10 (Poor to Outstanding).
+    </p>
+    <div class="divider"></div>
+    <div class="anonymity-alert">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      <span>Your response is <strong>100% anonymous</strong>. No personal identifiers or emails are recorded.</span>
+    </div>
+    <div class="required-notice">* Indicates required question</div>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="q-card" id="card_21" onclick="focusCard(this)">
+    <div class="q-title" id="q21Question">Would you choose to work under this leader again? <span class='req-star'>*</span></div>
+    <div class="q-desc">Based on your overall experience working under their leadership and guidance.</div>
+    <div class="mc-group">
+      <div class="mc-item selected" onclick="selectRehire('Yes', this)"><div class="mc-radio"></div><span class="mc-label">Yes</span></div>
+      <div class="mc-item" onclick="selectRehire('No', this)"><div class="mc-radio"></div><span class="mc-label">No</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Submit</button>
+    <div class="form-msg" id="formMsg"></div>
+  </div>
+
+  <div class="footer-note">This content is confidential and for internal leadership evaluation purposes only.</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h2 style="font-size: 24px; font-weight: 400; color: #202124; margin-bottom: 10px;">Response Recorded</h2>
+    <p style="font-size: 14px; color: #5f6368; margin-bottom: 24px;">Your anonymous evaluation has been successfully recorded.</p>
+    <button class="btn-submit" onclick="location.reload()">Submit another response</button>
+  </div>
+</div>
+
+<script>
+// Responses are sent to the Apps Script web app (doPost) without any Google sign-in,
+// so the "multiple Google accounts" error cannot happen on this page.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzUrGM6UrgdkFmwfOPuLZDUGs1ZdHciibTJPA6vWiPEmr5w1Xd1uMKdty0OzTVXV5nd/exec";
+
+const LEADER_TITLES = {
+  "Pritish": "Pritish (CEO)",
+  "Aneri": "Aneri (VP)",
+  "Meera": "Meera",
+  "Joyti": "Joyti",
+  "Rashi": "Rashi",
+  "Susmita": "Susmita"
+};
+
+const QUESTIONS = [
+  { q: 1, text: "How clearly does [Leader] communicate goals and expectations?", desc: "Think about how specific and understandable goals are." },
+  { q: 2, text: "How well does the team understand and align with [Leader]'s direction?", desc: "Does the whole team seem to be working toward the same goal?" },
+  { q: 3, text: "How predictable and consistent is [Leader]'s direction?", desc: "Do priorities change frequently, or is the direction stable?" },
+  { q: 4, text: "How quickly does [Leader] make decisions when needed?", desc: "Decides swiftly and confidently vs delaying." },
+  { q: 5, text: "How good is the quality of decisions made by [Leader]?", desc: "Are decisions well thought out and generally correct?" },
+  { q: 6, text: "How well does [Leader] take ownership of decisions after making them?", desc: "Stands behind decisions vs shifting blame." },
+  { q: 7, text: "How high are the quality standards set by [Leader]?", desc: "High standards vs mediocre standards." },
+  { q: 8, text: "How well does [Leader] address mediocre or poor performance?", desc: "Addressed directly vs tolerated." },
+  { q: 9, text: "How well does [Leader] lead by personal example?", desc: "Models the behavior expected from the team." },
+  { q: 10, text: "How well does [Leader] take responsibility for team failures?", desc: "Takes full responsibility vs blames others." },
+  { q: 11, text: "How consistently does [Leader] hold team members accountable?", desc: "Commitments and deadlines are followed up on." },
+  { q: 12, text: "How consistently are standards enforced across the whole team?", desc: "The same rules apply to everyone equally." },
+  { q: 13, text: "How effectively does [Leader] delegate work?", desc: "The right work is given to the right people." },
+  { q: 14, text: "How much autonomy does [Leader] give you to do your work?", desc: "Full freedom and trust vs constant micromanagement." },
+  { q: 15, text: "How composed does [Leader] remain under stress or pressure?", desc: "Always calm vs panicking under stress." },
+  { q: 16, text: "How useful and constructive is the feedback you receive from [Leader]?", desc: "Specific, actionable, and delivered constructively." },
+  { q: 17, text: "How well does [Leader] understand team members as individuals?", desc: "Knows individual strengths, struggles, and motivations." },
+  { q: 18, text: "How approachable is [Leader] when you have concerns or questions?", desc: "Open and welcoming vs unapproachable/intimidating." },
+  { q: 19, text: "How invested is [Leader] in your personal and professional growth?", desc: "Actively supports your career development." },
+  { q: 20, text: "How effective is [Leader] as a coach or mentor?", desc: "Coaching conversations actually help you improve." }
+];
+
+let userScores = {};
+let userReasons = {};
+let userRehire = "Yes";
+let currentLeader = "Pritish";
+
+const paramLeader = new URLSearchParams(window.location.search).get('leader');
+if (paramLeader) {
+  const match = Object.keys(LEADER_TITLES).find(k => k.toLowerCase() === paramLeader.toLowerCase());
+  if (match) currentLeader = match;
+}
+
+function renderQuestions() {
+  const leaderTitle = LEADER_TITLES[currentLeader];
+  document.title = "Leadership Evaluation 2026 — " + currentLeader;
+  document.getElementById('formHeaderTitle').innerText = "Leadership Evaluation 2026 — " + leaderTitle;
+  document.getElementById('q21Question').innerHTML = "Would you choose to work under " + currentLeader + " again? <span class='req-star'>*</span>";
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  QUESTIONS.forEach(function(item) {
+    var qNum = item.q;
+    var qCard = document.createElement('div');
+    qCard.className = 'q-card';
+    qCard.id = 'card_' + qNum;
+    qCard.setAttribute('onclick', 'focusCard(this)');
+    var scaleColumnsHtml = '';
+    for (var s = 0; s <= 10; s++) {
+      scaleColumnsHtml += '<div class="scale-column" onclick="onSelectScore(' + qNum + ', ' + s + ', this)">' +
+        '<span class="scale-number">' + s + '</span><div class="radio-circle"></div></div>';
+    }
+    qCard.innerHTML = '<div class="q-title">' + item.text.replace(/\[Leader\]/g, currentLeader) + ' <span class="req-star">*</span></div>' +
+      '<div class="q-desc">' + item.desc + '</div>' +
+      '<div class="scale-container"><div class="scale-table">' +
+      '<span class="scale-label-side">0<br><small>Poor</small></span>' + scaleColumnsHtml +
+      '<span class="scale-label-side">10<br><small>Outstanding</small></span></div></div>' +
+      '<div class="reason-box" id="reason_box_' + qNum + '">' +
+      '<div class="reason-prompt">Please share your feedback or suggestions for ' + currentLeader + ' on this: if you don\'t have any please write NA <span class="req-star" style="color: #202124;">*</span></div>' +
+      '<input type="text" class="gform-underline-input" placeholder="Your feedback / suggestions (write NA if none)" oninput="userReasons[' + qNum + '] = this.value">' +
+      '</div>';
+    container.appendChild(qCard);
+  });
+}
+
+function onSelectScore(qNum, score, colEl) {
+  userScores[qNum] = score;
+  colEl.closest('.scale-table').querySelectorAll('.scale-column').forEach(function(c) { c.classList.remove('selected'); });
+  colEl.classList.add('selected');
+  document.getElementById('reason_box_' + qNum).style.display = 'block';
+}
+
+function selectRehire(val, el) {
+  userRehire = val;
+  el.parentElement.querySelectorAll('.mc-item').forEach(function(i) { i.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+function focusCard(cardEl) {
+  document.querySelectorAll('.q-card').forEach(function(c) { c.classList.remove('active'); });
+  cardEl.classList.add('active');
+}
+
+function showMsg(text) {
+  var m = document.getElementById('formMsg');
+  m.textContent = text;
+  m.style.display = text ? 'block' : 'none';
+}
+
+function handleSubmit() {
+  showMsg('');
+  for (var q = 1; q <= 20; q++) {
+    if (userScores[q] === undefined) {
+      showMsg('Please answer Question ' + q + ' before submitting.');
+      var card = document.getElementById('card_' + q);
+      if (card) { focusCard(card); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return;
+    }
+  }
+  var payload = { leader: currentLeader, scores: userScores, reasons: userReasons, rehire: userRehire };
+  var btn = document.getElementById('submitBtn');
+  btn.innerText = 'Submitting...';
+  btn.disabled = true;
+
+  fetch(ENDPOINT, {
+    method: 'POST',
+    credentials: 'omit',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.success) {
+      document.getElementById('modalOverlay').style.display = 'flex';
+    } else {
+      throw new Error((res && res.error) || 'Unknown error');
+    }
+  })
+  .catch(function(err) {
+    showMsg('Could not submit: ' + err.message + '. Please check your connection and try again.');
+    btn.innerText = 'Submit';
+    btn.disabled = false;
+  });
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
